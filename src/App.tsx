@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { HelpModal } from './HelpModal';
+
 
 // --- Types ---
 type Shape = 'circle' | 'x' | 'square' | 'triangle' | 'star';
@@ -636,6 +638,7 @@ function formatChordName(name: string): string {
 }
 
 export function App(_props: { name?: string }) {
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
   const supportsDirectoryPicker =
     typeof window !== 'undefined' && 'showDirectoryPicker' in window;
 
@@ -2251,6 +2254,14 @@ export function App(_props: { name?: string }) {
           </div>
         </div>
       )}
+    
+      <button
+        onClick={() => setIsHelpOpen(true)}
+        className="print:hidden rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
+      >
+        ? Help / About
+      </button>
+
 
       <main className="print-container max-w-7xl mx-auto p-4 md:p-8 space-y-6">
         <h1 className="hidden print:block text-center text-[22px] font-bold mb-5 text-black">
@@ -3100,6 +3111,8 @@ function ChordDiagram({
           return null;
         })}
       </svg>
+   <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
+
     </div>
   );
 }

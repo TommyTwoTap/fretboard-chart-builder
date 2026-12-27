@@ -2473,6 +2473,7 @@ export function App(_props: { name?: string }) {
           </button>
         </div>
       </main>
+         <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
     </div>
   );
 }
@@ -3111,7 +3112,7 @@ function ChordDiagram({
           return null;
         })}
       </svg>
-   <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
+
 
     </div>
   );

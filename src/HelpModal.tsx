@@ -45,7 +45,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
             Reading Ted Greene Note Order (Symbols)
           </h3>
           <p className="mb-3 text-sm leading-relaxed text-slate-700">
-            Ted Greene used four geometric shapes on a single fretboard grid to show{' '}
+            Ted Greene used geometric shapes on a single fretboard grid to show{' '}
             <strong>moving voices and the order in which notes are played</strong>. Play the
             shapes in the following sequence:
           </p>
@@ -87,15 +87,35 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
               </span>
               <div className="text-sm">
                 <div className="font-bold text-slate-900">4th: Square</div>
-                <div className="text-slate-600">Play fourth (final resolution or extension).</div>
+                <div className="text-slate-600">Play fourth (next resolution or extension).</div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3 sm:col-span-2">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon
+                    points="12,3 18.5,12 12,21 5.5,12"
+                    fill="none"
+                    stroke="#D97706"
+                    strokeWidth="2.2"
+                  />
+                </svg>
+              </span>
+              <div className="text-sm">
+                <div className="font-bold text-amber-900">5th: Diamond (Star)</div>
+                <div className="text-amber-800">
+                  Optional fifth voice, alternate fingering, or final melodic move.
+                </div>
               </div>
             </div>
           </div>
 
-          <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 border border-amber-200">
+          <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
             <strong>Quick tip:</strong> If a string only has a dot (●), hold that note while the
-            other voices move through <strong>X → ▲ → ■</strong>. If a string shows both a dot and
-            another shape, play the dot first, then move your finger to the next shape in order.
+            other voices move through <strong>X → ▲ → ■ → Diamond</strong>. If a string shows both
+            a dot and another shape, play the dot first, then move your finger to the next shape in
+            order.
           </p>
         </section>
 
@@ -104,8 +124,8 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           <h3 className="mb-2 text-base font-bold text-slate-900">Using the App</h3>
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
             <li>
-              <strong>Place notes:</strong> Select a symbol/shape (Dot, X, Triangle, or Square) and
-              tap any fret position on the grid to add or remove a note.
+              <strong>Place notes:</strong> Select a symbol/shape (Dot, X, Triangle, Square, or
+              Diamond) and tap any fret position on the grid to add or remove a note.
             </li>
             <li>
               <strong>Open &amp; muted strings:</strong> Use the area above the nut/top fret to mark
